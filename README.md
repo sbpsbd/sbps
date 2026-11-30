@@ -99,19 +99,20 @@ The bilingual static website is maintained in the `site/` directory.
 
 GitHub Pages hosts the public static website without a separate hosting account or paid domain. The IPFS workflow is not used for this deployment. A future IPFS mirror can be added separately after choosing a currently supported provider. A public website or IPFS CID is not access control: only publish approved public information. Never publish member names, phone numbers, loan records, identity documents, or other confidential information.
 
-### Publish the website to IPFS
+### Publish photos, videos and files through IPFS
 
-The separate `.github/workflows/ipfs.yml` workflow publishes the contents of `site/` to Storacha/IPFS whenever website files change on `main`, or when manually started from **Actions → Deploy SBPS website to IPFS**.
+The public media library is available at [Media & Publications](https://sbpsbd.github.io/sbps/media.html). It has four sections: Photos, Videos, Reports and Downloads. The administrator upload page is [Media Administration](https://sbpsbd.github.io/sbps/admin/media.html).
 
-One-time setup is required before the first run:
+The static website uses a Cloudflare Worker as a secure upload API. The Pinata JWT and administrator credentials are Worker secrets, never browser-side variables. Setup instructions, Worker deployment and security details are in [ipfs-worker/README.md](ipfs-worker/README.md).
 
-1. Create a Storacha account and space at [Storacha Console](https://console.storacha.network/).
-2. Follow the [Storacha GitHub Action setup](https://github.com/storacha/add-to-web3#generating-a-secret_key-and-proof) to create a delegated principal secret key and proof for CI.
-3. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
-   - `STORACHA_PRINCIPAL` — the generated secret key
-   - `STORACHA_PROOF` — the generated delegation proof
-4. Open **Actions → Deploy SBPS website to IPFS → Run workflow**.
+The first-time setup is required before uploads work:
 
-After a successful run, open the workflow run summary to find the IPFS CID and gateway links. The public website will remain available on GitHub Pages; IPFS is an additional content-addressed mirror. Each published version has its own CID.
+1. Create a Cloudflare KV namespace and put its ID in ipfs-worker/wrangler.toml.
+2. Deploy the Worker from ipfs-worker using Wrangler.
+3. Configure Worker secrets PINATA_JWT, ADMIN_PASSWORD and JWT_SECRET.
+4. Replace the placeholder API URL in site/media-config.js with the deployed Worker URL.
+5. Push the change; GitHub Pages will deploy the gallery and admin page.
 
-Do not put Storacha keys or proofs in website files, commits, or public documentation. Only approved public website content is uploaded to IPFS; uploaded content is public and immutable by CID.
+Pinata's free tier has storage, file-count and bandwidth limits. Check the current limits in your account before uploading. The Worker enforces a 50 MB per-file limit and a server-side file-type allow-list. This is not unlimited free storage or bandwidth.
+
+**Privacy warning:** IPFS content is public. Only upload files formally approved for public release. Never publish member or borrower records, identity documents, account numbers, confidential audit schedules, passwords or private staff information. A CID does not prove that a document is authentic or approved.
