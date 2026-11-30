@@ -98,3 +98,20 @@ The bilingual static website is maintained in the `site/` directory.
 4. When the deployment completes, the public website will be available at **https://sbpsbd.github.io/sbps/**.
 
 GitHub Pages hosts the public static website without a separate hosting account or paid domain. The IPFS workflow is not used for this deployment. A future IPFS mirror can be added separately after choosing a currently supported provider. A public website or IPFS CID is not access control: only publish approved public information. Never publish member names, phone numbers, loan records, identity documents, or other confidential information.
+
+### Publish the website to IPFS
+
+The separate `.github/workflows/ipfs.yml` workflow publishes the contents of `site/` to Storacha/IPFS whenever website files change on `main`, or when manually started from **Actions → Deploy SBPS website to IPFS**.
+
+One-time setup is required before the first run:
+
+1. Create a Storacha account and space at [Storacha Console](https://console.storacha.network/).
+2. Follow the [Storacha GitHub Action setup](https://github.com/storacha/add-to-web3#generating-a-secret_key-and-proof) to create a delegated principal secret key and proof for CI.
+3. In GitHub, open **Settings → Secrets and variables → Actions → New repository secret** and add:
+   - `STORACHA_PRINCIPAL` — the generated secret key
+   - `STORACHA_PROOF` — the generated delegation proof
+4. Open **Actions → Deploy SBPS website to IPFS → Run workflow**.
+
+After a successful run, open the workflow run summary to find the IPFS CID and gateway links. The public website will remain available on GitHub Pages; IPFS is an additional content-addressed mirror. Each published version has its own CID.
+
+Do not put Storacha keys or proofs in website files, commits, or public documentation. Only approved public website content is uploaded to IPFS; uploaded content is public and immutable by CID.
