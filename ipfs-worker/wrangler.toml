@@ -1,4 +1,4 @@
-name = "sbps-ipfs-media"
+name = "sbps-media-api-2026"
 main = "src/index.js"
 compatibility_date = "2026-11-30"
 
