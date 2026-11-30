@@ -1,3 +1,2 @@
-// Set this to the deployed Cloudflare Worker URL after setup.
-// Example: https://sbps-ipfs-media.YOUR-SUBDOMAIN.workers.dev
-window.SBPS_MEDIA_API = "https://REPLACE-WITH-YOUR-WORKER-URL";
+// Cloudflare Worker API for SBPS public media.
+window.SBPS_MEDIA_API = "https://sbps-media-api-2026.southbanglapollysongsthait.workers.dev";
