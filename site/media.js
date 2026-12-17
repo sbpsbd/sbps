@@ -29,14 +29,22 @@ function card(item) {
   // Never expose the original filename: legacy uploads may contain broken
   // Bengali text or underscore placeholders. Show only an approved caption.
   const captionText = typeof item.caption === "string" ? item.caption.trim() : "";
-  if (captionText) {
-    const caption = document.createElement("p");
+  const caption = captionText ? document.createElement("p") : null;
+  if (caption) {
     caption.className = "media-caption";
     caption.textContent = captionText;
-    article.append(caption);
   }
 
-  article.append(link, open);
+  const viewLink = document.createElement("a");
+  viewLink.href = item.url;
+  viewLink.target = "_blank";
+  viewLink.rel = "noopener noreferrer";
+  viewLink.className = "media-open";
+  viewLink.textContent = "Full View";
+
+  article.append(link);
+  if (caption) article.append(caption);
+  article.append(viewLink);
   return article;
 }
 
