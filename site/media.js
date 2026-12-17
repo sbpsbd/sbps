@@ -47,7 +47,7 @@ function card(item) {
   open.target = "_blank";
   open.rel = "noopener noreferrer";
   open.className = "media-open";
-  open.textContent = item.category === "reports" || item.category === "downloads" ? "View / Download ↗" : "Open on IPFS ↗";
+  open.textContent = item.category === "reports" || item.category === "downloads" ? "View / Download ↗" : "Full View";
   article.append(link, meta, open);
   return article;
 }
