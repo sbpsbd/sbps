@@ -46,18 +46,18 @@ To empower disadvantaged and underserved communities through accessible financia
 
 ## Our Impact at a Glance
 
-*Organizational figures for FY 2024–2025.*
+*Organizational figures for FY 2025–2026, as presented in the published operational report.*
 
 | Indicator | Total |
 |---|---:|
-| Members | 2,389 |
-| Male members | 396 |
-| Female members | 1,993 |
-| Samities (groups) | 183 |
-| Male samities | 8 |
-| Female samities | 175 |
-| Borrowers | 1,876 |
-| Staff members | 19 |
+| Members | 2,363 |
+| Male members | 391 |
+| Female members | 1,972 |
+| Samities (groups) | 186 |
+| Male samities | 9 |
+| Female samities | 177 |
+| Borrowers | 1,681 |
+| Staff members | 18 |
 
 ## Our Values and Commitments
 

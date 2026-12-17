@@ -9,7 +9,25 @@
     document.documentElement.lang = language;
     document.body.classList.toggle('bn', language === 'bn');
     document.querySelectorAll('[data-en][data-bn]').forEach((element) => {
-      element.innerHTML = element.dataset[language];
+      const source = new DOMParser().parseFromString(element.dataset[language], 'text/html').body;
+      const fragment = document.createDocumentFragment();
+      const appendSafe = (parent, node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+          parent.append(document.createTextNode(node.nodeValue));
+          return;
+        }
+        if (node.nodeType !== Node.ELEMENT_NODE) return;
+        const tag = node.tagName.toLowerCase();
+        if (tag === 'br' || tag === 'em' || tag === 'strong') {
+          const safe = document.createElement(tag);
+          node.childNodes.forEach((child) => appendSafe(safe, child));
+          parent.append(safe);
+        } else {
+          node.childNodes.forEach((child) => appendSafe(parent, child));
+        }
+      };
+      source.childNodes.forEach((node) => appendSafe(fragment, node));
+      element.replaceChildren(fragment);
     });
     languageButton.textContent = language === 'en' ? 'বাংলা' : 'English';
     languageButton.setAttribute('aria-label', language === 'en' ? 'Switch to Bangla' : 'Switch to English');
