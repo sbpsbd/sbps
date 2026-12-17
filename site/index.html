@@ -19,6 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
+  <script src="home-gallery.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-bn="মূল অংশে যান">Skip to content</a>
@@ -59,6 +60,30 @@
           <div class="art-card art-card-main"><span class="art-icon">✳</span><strong data-en="Stronger together" data-bn="একসাথে আরও শক্তিশালী">Stronger together</strong><small data-en="Community · Opportunity · Progress" data-bn="জনগোষ্ঠী · সুযোগ · অগ্রগতি">Community · Opportunity · Progress</small></div>
           <div class="art-card art-card-stat"><span class="mini-label" data-en="Samities · FY 2025–2026" data-bn="সমিতি · ২০২৫–২০২৬ অর্থবছর">Samities · FY 2025–2026</span><strong>186</strong><small data-en="9 male · 177 female" data-bn="৯টি পুরুষ · ১৭৭টি নারী">9 male · 177 female</small></div>
           <div class="art-leaf leaf-one">✦</div><div class="art-leaf leaf-two">✧</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="home-gallery-section" id="home-gallery" aria-labelledby="homeGalleryTitle">
+      <div class="container">
+        <div class="home-gallery-heading">
+          <div>
+            <span class="section-kicker" data-en="Life at SBPS" data-bn="এসবিপিএসের কার্যক্রম">Life at SBPS</span>
+            <h2 id="homeGalleryTitle" data-en="Moments from our<br><em>community.</em>" data-bn="আমাদের কার্যক্রমের<br><em>কিছু মুহূর্ত।</em>">Moments from our<br><em>community.</em></h2>
+          </div>
+          <a class="home-gallery-all" href="media.html" data-en="Explore all photos ↗" data-bn="সব ছবি দেখুন ↗">Explore all photos ↗</a>
+        </div>
+        <div class="home-gallery" id="homeGallery" aria-roledescription="carousel" aria-label="SBPS photo highlights">
+          <div class="home-gallery-stage" id="homeGalleryStage">
+            <p class="home-gallery-status" id="homeGalleryStatus" role="status">Loading published photographs…</p>
+          </div>
+          <div class="home-gallery-controls" id="homeGalleryControls" hidden>
+            <div class="home-gallery-dots" id="homeGalleryDots" aria-label="Choose a photograph"></div>
+            <div class="home-gallery-arrows">
+              <button type="button" id="homeGalleryPrev" aria-label="Previous photo">‹</button>
+              <button type="button" id="homeGalleryNext" aria-label="Next photo">›</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
