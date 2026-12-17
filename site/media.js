@@ -17,7 +17,7 @@ function card(item) {
   if (item.mimeType && item.mimeType.startsWith("image/")) {
     const img = document.createElement("img");
     img.src = item.url;
-    img.alt = item.caption || "SBPS public photo";
+    img.alt = "SBPS public photo";
     img.loading = "lazy";
     link.append(img);
   } else {
@@ -25,9 +25,17 @@ function card(item) {
     icon.textContent = item.category === "videos" ? "▶" : item.category === "reports" ? "▤" : "↓";
     link.append(icon);
   }
-  const caption = document.createElement("p");
-  caption.className = "media-caption";
-  caption.textContent = item.caption || item.name || "SBPS publication";
+
+  // Never expose the original filename: legacy uploads may contain broken
+  // Bengali text or underscore placeholders. Show only an approved caption.
+  const captionText = typeof item.caption === "string" ? item.caption.trim() : "";
+  if (captionText) {
+    const caption = document.createElement("p");
+    caption.className = "media-caption";
+    caption.textContent = captionText;
+    article.append(caption);
+  }
+
   const meta = document.createElement("p");
   meta.className = "media-meta";
   const date = item.createdAt ? new Date(item.createdAt) : null;
@@ -40,7 +48,7 @@ function card(item) {
   open.rel = "noopener noreferrer";
   open.className = "media-open";
   open.textContent = item.category === "reports" || item.category === "downloads" ? "View / Download ↗" : "Open on IPFS ↗";
-  article.append(link, caption, meta, open);
+  article.append(link, meta, open);
   return article;
 }
 
