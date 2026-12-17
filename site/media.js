@@ -36,19 +36,7 @@ function card(item) {
     article.append(caption);
   }
 
-  const meta = document.createElement("p");
-  meta.className = "media-meta";
-  const date = item.createdAt ? new Date(item.createdAt) : null;
-  meta.textContent = date && !Number.isNaN(date.getTime())
-    ? date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" })
-    : "";
-  const open = document.createElement("a");
-  open.href = item.url;
-  open.target = "_blank";
-  open.rel = "noopener noreferrer";
-  open.className = "media-open";
-  open.textContent = item.category === "reports" || item.category === "downloads" ? "View / Download ↗" : "Full View";
-  article.append(link, meta, open);
+  article.append(link, open);
   return article;
 }
 
