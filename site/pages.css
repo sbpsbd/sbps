@@ -7,3 +7,23 @@
 
 /* Make the official social link stand out in the compact pages footer */
 .foot{text-align:center}.footrow{text-align:left}
+
+/* Contact cards with recognizable service marks and brand colours */
+.contact-brand-grid{grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:20px;align-items:stretch}
+.contact-brand-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:235px;padding:25px 24px 23px;background:var(--contact-tint,#f3f7f1);border:1px solid var(--contact-border,#e1e9df);border-top:4px solid var(--contact-brand,#14532d);border-radius:16px;box-shadow:0 8px 24px rgba(20,50,30,.055);transition:transform .2s ease,box-shadow .2s ease}
+.contact-brand-card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(20,50,30,.11)}
+.contact-brand-card h3{margin:16px 0 8px;color:var(--contact-brand,#14532d);font-size:18px}
+.contact-brand-card p{font-size:14px;line-height:1.75}
+.contact-brand-card p+p{margin-top:10px}
+.contact-brand-card a{overflow-wrap:anywhere;color:var(--contact-brand,#14532d);font-weight:800}
+.contact-brand-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:16px;background:var(--contact-icon-bg,#e8f2e6);color:var(--contact-brand,#14532d)}
+.contact-brand-icon svg{display:block;width:42px;height:42px}
+.contact-phone{--contact-brand:#14532d;--contact-tint:#f3f8f2;--contact-border:#dce9dc;--contact-icon-bg:#e2f0e1}
+.contact-whatsapp{--contact-brand:#128c4a;--contact-tint:#f0fbf4;--contact-border:#c9ecd6;--contact-icon-bg:#dcf8e6}
+.contact-email{--contact-brand:#c5221f;--contact-tint:#fff7f5;--contact-border:#f2d6d2;--contact-icon-bg:#ffebe8}
+.contact-facebook{--contact-brand:#1877f2;--contact-tint:#f3f7ff;--contact-border:#cfe0fa;--contact-icon-bg:#e4efff}
+.contact-location{--contact-brand:#d93025;--contact-tint:#fff8f6;--contact-border:#f1d9d5;--contact-icon-bg:#ffebe7}
+.contact-facebook h3{color:#1457a6}
+.contact-brand-card .facebook-contact-button{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:10px 16px;border-radius:8px;background:#1877f2;color:#fff;font-size:13px;font-weight:800;box-shadow:0 4px 12px #1877f230}
+.contact-brand-card .facebook-contact-button:hover,.contact-brand-card .facebook-contact-button:focus-visible{background:#0f63cf;color:#fff;outline:3px solid #9bc5ff;outline-offset:2px}
+@media(max-width:560px){.contact-brand-grid{grid-template-columns:1fr;gap:14px}.contact-brand-card{min-height:0;padding:21px}.contact-brand-icon{width:52px;height:52px}.contact-brand-icon svg{width:38px;height:38px}}
