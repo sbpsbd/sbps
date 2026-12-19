@@ -27,3 +27,36 @@
 .contact-brand-card .facebook-contact-button{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;margin-top:8px;padding:10px 16px;border-radius:8px;background:#1877f2;color:#fff;font-size:13px;font-weight:800;box-shadow:0 4px 12px #1877f230}
 .contact-brand-card .facebook-contact-button:hover,.contact-brand-card .facebook-contact-button:focus-visible{background:#0f63cf;color:#fff;outline:3px solid #9bc5ff;outline-offset:2px}
 @media(max-width:560px){.contact-brand-grid{grid-template-columns:1fr;gap:14px}.contact-brand-card{min-height:0;padding:21px}.contact-brand-icon{width:52px;height:52px}.contact-brand-icon svg{width:38px;height:38px}}
+
+
+/* Premium, accessible contact experience — scoped to the Contact page */
+.contact-section-intro{max-width:720px;margin:0 auto 34px;text-align:center}
+.contact-kicker{display:inline-flex;align-items:center;gap:8px;margin-bottom:10px;color:#34734b;font:800 11px/1.4 Manrope,Arial,sans-serif;letter-spacing:2px}
+.contact-kicker:before,.contact-kicker:after{content:"";display:block;width:24px;height:1px;background:#a9c8ae}
+.contact-section-intro h2{margin:0 0 10px!important;color:#153d29!important;font-size:clamp(25px,3.3vw,34px)!important;line-height:1.25;letter-spacing:-.7px}
+.contact-section-intro p{max-width:570px;margin:0 auto;color:#65766b;font-size:15px;line-height:1.8}
+.contact-brand-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0 0 54px}
+.contact-brand-card{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;min-height:276px;padding:27px 25px 24px;background:#fff!important;border:1px solid #e6ece7!important;border-radius:18px!important;border-top:1px solid #e6ece7!important;box-shadow:0 5px 18px rgba(22,55,35,.045)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.contact-brand-card:before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:4px;background:var(--contact-brand,#17633b)}
+.contact-brand-card:after{content:"";position:absolute;z-index:-1;width:150px;height:150px;right:-78px;top:-80px;border-radius:50%;background:var(--contact-brand,#17633b);opacity:.045}
+.contact-brand-card:hover{transform:translateY(-5px);border-color:color-mix(in srgb,var(--contact-brand,#17633b) 32%,#e6ece7)!important;box-shadow:0 16px 34px rgba(22,55,35,.105)!important}
+.contact-brand-card:focus-within{outline:3px solid color-mix(in srgb,var(--contact-brand,#17633b) 30%,white);outline-offset:3px}
+.contact-brand-icon{width:66px!important;height:66px!important;display:grid;place-items:center;border-radius:18px!important;background:var(--contact-icon-bg,#edf5ef)!important;color:var(--contact-brand,#17633b)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--contact-brand,#17633b) 10%,transparent)}
+.contact-brand-icon svg{width:42px!important;height:42px!important}
+.contact-brand-card h3{margin:21px 0 7px!important;color:#183b2a!important;font-size:19px!important;font-weight:800;letter-spacing:-.25px}
+.contact-brand-card p{margin:0 0 9px!important;color:#68766d!important;font-size:13.5px!important;line-height:1.75}
+.contact-brand-card p a,.contact-brand-card>a{color:var(--contact-brand,#17633b)!important;font-size:15px;font-weight:800;overflow-wrap:anywhere}
+.contact-brand-card p:last-child{margin-top:auto!important;padding-top:9px}
+.contact-brand-card p:last-child a,.contact-brand-card>a{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--contact-brand,#17633b) 22%,white);border-radius:10px;background:var(--contact-icon-bg,#edf5ef);font-size:12px!important;font-weight:800;transition:background .18s ease,transform .18s ease}
+.contact-brand-card p:last-child a:hover,.contact-brand-card>a:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--contact-icon-bg,#edf5ef) 65%,white);text-decoration:none}
+.contact-phone{--contact-brand:#17633b;--contact-icon-bg:#edf5ef}
+.contact-whatsapp{--contact-brand:#16864a;--contact-icon-bg:#eaf8ef}
+.contact-email{--contact-brand:#d34a3f;--contact-icon-bg:#fff0ed}
+.contact-facebook{--contact-brand:#1877f2;--contact-icon-bg:#edf4ff}
+.contact-location{--contact-brand:#c6473c;--contact-icon-bg:#fff1ee}
+.contact-facebook h3{color:#183b2a!important}
+.contact-brand-card .facebook-contact-button{background:#1877f2!important;border:1px solid #1877f2!important;color:#fff!important;box-shadow:0 5px 12px rgba(24,119,242,.18)!important}
+.contact-brand-card .facebook-contact-button:hover,.contact-brand-card .facebook-contact-button:focus-visible{background:#0d63d8!important;color:#fff!important;outline:3px solid #b9d5ff;outline-offset:2px}
+@media(max-width:900px){.contact-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.contact-brand-card{min-height:260px}}
+@media(max-width:560px){.contact-brand-grid{grid-template-columns:1fr;gap:15px;margin-bottom:40px}.contact-brand-card{min-height:0;padding:23px 21px 20px}.contact-brand-icon{width:58px!important;height:58px!important}.contact-brand-card h3{margin-top:16px!important}.contact-section-intro{margin-bottom:25px}.contact-section-intro p{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.contact-brand-card,.contact-brand-card *{transition:none!important;scroll-behavior:auto!important}}
