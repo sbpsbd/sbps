@@ -70,3 +70,24 @@
   .menu-toggle{flex-basis:35px;width:35px;height:34px}
   .language-toggle{min-width:43px;height:34px;padding:0 6px;font-size:10px}
 }
+
+/* Extra vertical room for the homepage header on Android phones */
+@media(max-width:680px){
+  .site-header{height:82px}
+  .nav-wrap{min-height:82px}
+  .brand-mark{height:44px}
+  .brand-copy{line-height:1.4}
+  .brand-copy strong{font-size:13px;line-height:1.35}
+  .brand-copy small{font-size:8.5px;line-height:1.45;margin-top:3px}
+  .menu-toggle{height:40px}
+  .language-toggle{height:40px}
+  .main-nav{top:82px}
+}
+@media(max-width:360px){
+  .site-header{height:80px}
+  .nav-wrap{min-height:80px}
+  .brand-mark{height:42px}
+  .brand-copy strong{font-size:12px}
+  .brand-copy small{font-size:8px}
+  .main-nav{top:80px}
+}
