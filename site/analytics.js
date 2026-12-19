@@ -20,7 +20,7 @@
   if (cfToken && !window.__sbpsCloudflareLoaded) {
     window.__sbpsCloudflareLoaded = true;
     const script = document.createElement("script");
-    script.defer = true;
+    script.type = "module";
     script.src = "https://static.cloudflareinsights.com/beacon.min.js";
     script.setAttribute("data-cf-beacon", JSON.stringify({ token: cfToken }));
     document.head.appendChild(script);
