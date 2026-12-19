@@ -115,3 +115,25 @@
   .site-header .language-toggle{min-width:62px;font-size:10px}
   .site-header .main-nav{top:88px}
 }
+
+/* Keep the BETA badge visible in the Android header without clipping */
+@media(max-width:680px){
+  .site-header .sbps-beta-badge{
+    display:inline-flex!important;
+    flex:0 0 auto;
+    margin:0 2px 0 0;
+    padding:4px 7px;
+    font-size:8px;
+    letter-spacing:.6px;
+    line-height:1.1;
+  }
+  .site-header .brand{flex:1 1 auto}
+}
+@media(max-width:360px){
+  .site-header .sbps-beta-badge{
+    padding:3px 5px;
+    font-size:7px;
+    letter-spacing:.3px;
+  }
+  .site-header .brand{gap:6px}
+}
