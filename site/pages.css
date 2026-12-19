@@ -60,3 +60,35 @@
 @media(max-width:900px){.contact-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.contact-brand-card{min-height:260px}}
 @media(max-width:560px){.contact-brand-grid{grid-template-columns:1fr;gap:15px;margin-bottom:40px}.contact-brand-card{min-height:0;padding:23px 21px 20px}.contact-brand-icon{width:58px!important;height:58px!important}.contact-brand-card h3{margin-top:16px!important}.contact-section-intro{margin-bottom:25px}.contact-section-intro p{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.contact-brand-card,.contact-brand-card *{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Uniform premium contact cards with authentic channel logo colours */
+.contact-brand-card{
+  background:#fbfcfa!important;
+  border:1px solid #e3e9e3!important;
+  border-top:1px solid #e3e9e3!important;
+  box-shadow:0 7px 22px rgba(20,45,28,.055)!important;
+}
+.contact-brand-card:before{height:3px;background:var(--contact-brand)!important}
+.contact-brand-card:after{background:var(--contact-brand)!important}
+.contact-brand-icon{
+  background:#f0f3ef!important;
+  box-shadow:inset 0 0 0 1px rgba(28,55,35,.07)!important;
+}
+.contact-phone{--contact-brand:#17633b;--contact-icon-bg:#f0f3ef}
+.contact-whatsapp{--contact-brand:#25D366;--contact-icon-bg:#f0f3ef}
+.contact-email{--contact-brand:#EA4335;--contact-icon-bg:#f0f3ef}
+.contact-facebook{--contact-brand:#1877F2;--contact-icon-bg:#f0f3ef}
+.contact-location{--contact-brand:#D93025;--contact-icon-bg:#f0f3ef}
+.contact-brand-card h3{color:#183b2a!important}
+.contact-brand-card p a,.contact-brand-card>a{color:var(--contact-brand)!important}
+.contact-brand-card p:last-child a,.contact-brand-card>a{
+  background:#f0f3ef!important;
+  border-color:#e0e7df!important;
+}
+.contact-brand-card .facebook-contact-button{
+  background:#1877f2!important;border-color:#1877f2!important;color:#fff!important;
+}
+@media(hover:hover){
+  .contact-brand-card:hover{background:#fff!important;box-shadow:0 16px 34px rgba(22,55,35,.10)!important}
+}
