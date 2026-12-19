@@ -31,3 +31,6 @@
 .home-gallery-arrows button:focus-visible,.home-gallery-dots button:focus-visible,.home-gallery-view:focus-visible{outline:3px solid #9bc98c;outline-offset:3px}
 @media(max-width:700px){.home-gallery-section{padding:60px 0}.home-gallery-heading{align-items:flex-start}.home-gallery-heading h2{font-size:34px}.home-gallery-stage{aspect-ratio:4/5;min-height:0;border-radius:14px}.home-gallery-slide{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.home-gallery-caption{padding:18px 20px 20px}.home-gallery-caption-label{margin-bottom:7px}.home-gallery-caption p{font-size:14px;line-height:1.6}.home-gallery-view{margin-top:12px}.home-gallery-image-link{min-height:0}.home-gallery-slide img{object-fit:contain;background:#e7eee5}.home-gallery-controls{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.home-gallery-slide,.home-gallery-slide img{transition:none}}
+
+/* SBPS website beta status */
+.sbps-beta-badge{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:10px;padding:4px 9px;border:1px solid #d8e8cf;border-radius:999px;background:#f1f8ed;color:#356b36;font:800 9px/1.2 Manrope,Arial,sans-serif;letter-spacing:1.1px;vertical-align:middle;white-space:nowrap}.sbps-beta-footer{color:#b7df9f;font-weight:800;letter-spacing:.5px}
