@@ -92,3 +92,10 @@
 @media(hover:hover){
   .contact-brand-card:hover{background:#fff!important;box-shadow:0 16px 34px rgba(22,55,35,.10)!important}
 }
+
+
+/* Facebook contact card: light-blue editorial text, with high-contrast CTA */
+.contact-facebook h3{color:#69b7ff!important}
+.contact-facebook>p{color:#78bfff!important}
+.contact-facebook>p a:not(.facebook-contact-button){color:#69b7ff!important}
+.contact-facebook .facebook-contact-button{color:#fff!important;background:#1877f2!important}
