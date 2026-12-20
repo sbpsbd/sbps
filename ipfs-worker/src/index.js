@@ -37,7 +37,8 @@ async function cloudflareReport(env,startDate,endDate){
   for(const row of account.daily||[]){if(row.dimensions.requestHost!=="sbpsbd.github.io")continue;const date=row.dimensions.date;const current=dailyMap.get(date)||{date,pageViews:0,visits:0};current.pageViews+=Number(row.count||0);current.visits+=Number(row.sum?.visits||0);dailyMap.set(date,current)}
   for(const row of account.countries||[]){if(row.dimensions.requestHost==="sbpsbd.github.io")add(countryMap,row.dimensions.countryName,Number(row.count||0))}
   for(const row of account.devices||[]){if(row.dimensions.requestHost==="sbpsbd.github.io")add(deviceMap,row.dimensions.deviceType,Number(row.count||0))}
-  for(const row of account.pages||[]){if(row.dimensions.requestHost==="sbpsbd.github.io")add(pageMap,row.dimensions.requestPath,Number(row.count||0))}\n  for(const row of account.referrers||[]){if(row.dimensions.requestHost==="sbpsbd.github.io"){const host=String(row.dimensions.refererHost||"").trim().toLowerCase();add(referrerMap,host||"Direct",Number(row.count||0))}}
+  for(const row of account.pages||[]){if(row.dimensions.requestHost==="sbpsbd.github.io")add(pageMap,row.dimensions.requestPath,Number(row.count||0))}
+  for(const row of account.referrers||[]){if(row.dimensions.requestHost==="sbpsbd.github.io"){const host=String(row.dimensions.refererHost||"").trim().toLowerCase();add(referrerMap,host||"Direct",Number(row.count||0))}}
  };
  // Query in weekly windows to reduce Cloudflare adaptive-sampling variation on 30/90-day reports.
  let cursor=new Date(startDate+"T00:00:00.000Z");const finalDate=new Date(endDate+"T00:00:00.000Z");
