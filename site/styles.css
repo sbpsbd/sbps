@@ -137,3 +137,6 @@
   }
   .site-header .brand{gap:6px}
 }
+
+/* Temporary: reports navigation disabled; remove this rule to restore. */
+nav a[href="reports.html"] { display: none !important; }
