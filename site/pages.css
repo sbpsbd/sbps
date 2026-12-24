@@ -99,3 +99,6 @@
 .contact-facebook>p{color:#78bfff!important}
 .contact-facebook>p a:not(.facebook-contact-button){color:#69b7ff!important}
 .contact-facebook .facebook-contact-button{color:#fff!important;background:#1877f2!important}
+
+/* Temporary: reports navigation disabled; remove this rule to restore. */
+nav a[href="reports.html"] { display: none !important; }
